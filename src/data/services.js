@@ -14,7 +14,7 @@ export const SERVICES = [
     categoryLabel: 'Masajes',
     description:
       'Técnica suave con aceites esenciales para liberar tensión y calmar la mente.',
-    image: '/images/services/masaje-relajante.webp',
+    image: 'images/services/masaje-relajante.webp',
     alt: 'Manos aplicando aceite de masaje sobre la espalda',
   },
   {
@@ -24,7 +24,7 @@ export const SERVICES = [
     categoryLabel: 'Masajes',
     description:
       'Presión profunda enfocada en nudos musculares y contracturas.',
-    image: '/images/services/masaje-descontracturante.webp',
+    image: 'images/services/masaje-descontracturante.webp',
     alt: 'Masaje con presión profunda sobre la espalda',
   },
   {
@@ -34,7 +34,7 @@ export const SERVICES = [
     categoryLabel: 'Masajes',
     description:
       'Calor terapéutico combinado con masaje para una relajación profunda.',
-    image: '/images/services/piedras-calientes.webp',
+    image: 'images/services/piedras-calientes.webp',
     alt: 'Piedras calientes colocadas sobre la espalda',
   },
   {
@@ -44,7 +44,7 @@ export const SERVICES = [
     categoryLabel: 'Corporal',
     description:
       'Técnica con instrumentos de madera que ayuda a modelar y activar la circulación.',
-    image: '/images/services/maderoterapia.webp',
+    image: 'images/services/maderoterapia.webp',
     alt: 'Rodillo de madera de maderoterapia sobre la espalda',
   },
   {
@@ -54,7 +54,7 @@ export const SERVICES = [
     categoryLabel: 'Corporal',
     description:
       'Compresión secuencial que mejora la circulación y reduce la retención de líquidos.',
-    image: '/images/services/presoterapia.webp',
+    image: 'images/services/presoterapia.webp',
     alt: 'Terapia de compresión y masaje en las piernas',
   },
   {
@@ -64,7 +64,7 @@ export const SERVICES = [
     categoryLabel: 'Corporal',
     description:
       'Técnica manual suave que estimula el sistema linfático y reduce la hinchazón.',
-    image: '/images/services/drenaje-linfatico.webp',
+    image: 'images/services/drenaje-linfatico.webp',
     alt: 'Masaje manual de drenaje linfático en la pierna',
   },
   {
@@ -74,7 +74,7 @@ export const SERVICES = [
     categoryLabel: 'Facial · Utsukusy',
     description:
       'Limpieza profunda e hidratación con línea Utsukusy para piel luminosa.',
-    image: '/images/services/facial-hidratante.webp',
+    image: 'images/services/facial-hidratante.webp',
     alt: 'Mascarilla hidratante aplicada durante un tratamiento facial',
   },
   {
@@ -84,7 +84,7 @@ export const SERVICES = [
     categoryLabel: 'Facial · Utsukusy',
     description:
       'Tratamiento con activos Utsukusy enfocado en firmeza y líneas de expresión.',
-    image: '/images/services/facial-antiedad.webp',
+    image: 'images/services/facial-antiedad.webp',
     alt: 'Mascarilla dorada aplicada con pincel en tratamiento anti-edad',
   },
   {
@@ -94,7 +94,7 @@ export const SERVICES = [
     categoryLabel: 'Facial · Utsukusy',
     description:
       'Limpieza + mascarilla Utsukusy para pieles con impurezas o exceso de grasa.',
-    image: '/images/services/ritual-purificante.webp',
+    image: 'images/services/ritual-purificante.webp',
     alt: 'Mascarilla purificante de arcilla aplicada con pincel',
   },
   {
@@ -104,7 +104,7 @@ export const SERVICES = [
     categoryLabel: 'Experiencia',
     description:
       'Combinación de masaje + facial en una sesión pensada para desconexión total.',
-    image: '/images/services/ritual-bienestar.webp',
+    image: 'images/services/ritual-bienestar.webp',
     alt: 'Ambiente de spa con velas y sales de baño',
   },
 ];
