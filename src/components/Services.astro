@@ -1,0 +1,113 @@
+---
+import { CATEGORIES, SERVICES } from '../data/services.js';
+---
+
+<section id="servicios" class="bg-cream py-20 sm:py-28">
+  <div class="container-x">
+    <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
+      <span class="eyebrow">Nuestros servicios</span>
+      <h2 class="section-title">Elige tu momento de bienestar</h2>
+      <p class="mt-4 text-base leading-relaxed text-warmgray">
+        Filtra por tipo de tratamiento y encuentra en segundos el que mejor se
+        adapta a lo que necesitas hoy.
+      </p>
+    </div>
+
+    <div
+      class="mt-10 flex flex-wrap items-center justify-center gap-3"
+      role="tablist"
+      aria-label="Filtrar servicios por categoría"
+      data-aos="fade-up"
+      data-aos-delay="150"
+    >
+      {
+        CATEGORIES.map((cat, i) => (
+          <button
+            type="button"
+            class="filter-tab"
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-filter={cat.id}
+            data-active={i === 0 ? 'true' : 'false'}
+          >
+            {cat.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div id="services-grid" class="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        SERVICES.map((service, i) => (
+          <article
+            class="service-card"
+            data-category={service.category}
+            data-aos="fade-up"
+            data-aos-delay={`${(i % 3) * 100}`}
+          >
+            <img
+              src={service.image}
+              alt={service.alt}
+              width="800"
+              height="600"
+              loading="lazy"
+            />
+            <div class="flex flex-1 flex-col p-6">
+              <span class="mb-2 self-start rounded-full bg-lavender-50 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-widest2 text-lavender-700">
+                {service.categoryLabel}
+              </span>
+              <h3 class="font-serif text-xl text-lavender-800">{service.name}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-warmgray">
+                {service.description}
+              </p>
+              <div class="mt-5 flex items-center gap-4">
+                <a
+                  href={`#contacto`}
+                  class="text-sm font-semibold text-gold-deep underline decoration-gold-light decoration-2 underline-offset-4 transition-colors duration-300 hover:text-gold-dark"
+                >
+                  Reservar
+                </a>
+                <a
+                  href={`#contacto`}
+                  class="text-sm font-medium text-warmgray transition-colors duration-300 hover:text-lavender-800"
+                >
+                  + Info
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-10 text-center text-sm text-warmgray" data-aos="fade-up">
+      ¿No sabes qué elegir?{" "}
+      <a href="#contacto" class="font-medium text-lavender-800 underline decoration-lavender-200 decoration-2 underline-offset-4 transition-colors hover:text-lavender-600">
+        Cuéntanos cómo te sientes y te asesoramos
+      </a>
+      .
+    </p>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.filter-tab');
+  const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.dataset.filter;
+
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.dataset.active = String(active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      cards.forEach((card) => {
+        const show = filter === 'todos' || card.dataset.category === filter;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

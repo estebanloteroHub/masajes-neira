@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+.astro/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Entornos y logs
+.env
+.env.*
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Editores
+.vscode/
+.idea/
