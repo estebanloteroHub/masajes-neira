@@ -1,9 +1,15 @@
 # Dependencias
 node_modules/
 
-# Build
-dist/
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Legado (Astro)
 .astro/
+dist/
 
 # Sistema
 .DS_Store
@@ -13,9 +19,13 @@ Thumbs.db
 .env
 .env.*
 npm-debug.log*
-pnpm-debug.log*
+yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
 
-# Editores
+# Editores / herramientas locales
 .vscode/
 .idea/
+.vercel
+.claude/settings.local.json
+.playwright-mcp/

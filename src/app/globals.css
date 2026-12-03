@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   Tokens — “Ritual en blanco y oro” (ver docs/diseno.md)
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-paper: #ffffff;
+  --color-sand-50: #faf6f0;
+  --color-sand-100: #f3ece1;
+  --color-sand-200: #e8dccb;
+  --color-sand-300: #dccdb6;
+  --color-sand-400: #c9b393;
+  --color-gold: #b08d57;
+  --color-gold-light: #d9bf8c;
+  --color-gold-deep: #7c6034;
+  --color-ink: #1e1a15;
+  --color-stone: #6f655a;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --text-display: clamp(5.5rem, 31vw, 24rem);
+  --text-display--line-height: 0.82;
+  --text-h1: clamp(3.25rem, 13vw, 9rem);
+  --text-h1--line-height: 0.92;
+  --text-h2: clamp(2.25rem, 8vw, 5rem);
+  --text-h2--line-height: 1;
+  --text-h3: clamp(1.5rem, 4vw, 2.25rem);
+  --text-h3--line-height: 1.1;
+}
+
+@theme inline {
+  --font-display: var(--font-bodoni), "Bodoni 72", "Didot", Georgia, serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --header-h: 4.5rem;
+  --gold-sheen: linear-gradient(
+    100deg,
+    #8c6a35 0%,
+    #d4b677 32%,
+    #a07d45 52%,
+    #e6cf98 74%,
+    #8c6a35 100%
+  );
+  /* Grano de arena: ruido SVG muy ligero (sin peticiones extra) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .37 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-gold-light);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-gold-deep);
+    outline-offset: 3px;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 4.5rem);
+  }
+}
+
+/* ─── Lenis (scroll suave) ─────────────────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ─── Piezas de marca ──────────────────────────────────────── */
+@layer components {
+  /* Textura de arena sobre cualquier bloque: añade .grain al contenedor */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+  }
+
+  /* Oro metálico: solo en piezas grandes */
+  .text-gold {
+    background: var(--gold-sheen);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .rule-gold {
+    height: 1px;
+    background: var(--gold-sheen);
+  }
+
+  /* Arco de la marca */
+  .arch {
+    border-radius: 999px 999px 0 0;
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--color-gold-deep);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ─── Estados previos a la animación (solo con JS) ─────────── */
+.js [data-reveal-hidden] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal-hidden] {
+    visibility: visible;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
