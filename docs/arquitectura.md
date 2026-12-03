@@ -14,13 +14,14 @@
 | Harness de agentes | `instrucciones-agente-landing-spa.md` suelto | Sin specs persistentes | `AGENTS.md` + `CLAUDE.md` + `docs/` + skills del proyecto |
 
 Se reutiliza: repo y workflow de Pages, logo, vídeo del hero, fotos locales (como placeholders de la carta),
-y los precios reales del CSV `ESTIMACIÓN ESTÉTICA - Hoja 1.csv`. El material antiguo queda en `docs/archive/`.
+y los precios reales del CSV `ESTIMACIÓN ESTÉTICA - Hoja 1.csv`. Los precios faciales salen de la hoja
+«Carta de tratamientos faciales y precios». El material antiguo sigue en el historial de git.
 
 ## Rutas
 
 | Ruta | Qué es | Estado |
 | --- | --- | --- |
-| `/` | Landing: hero portal, manifiesto, rituales, tratamiento firma, tienda, visita | Maqueta |
+| `/` | Landing: hero portal, banner de Navidad, manifiesto, categorías, tratamiento firma, visita (la tienda queda en su ruta) | Maqueta |
 | `/tratamientos` | Carta por categorías; nombre + duración + precio; “Detalles” despliega | Maqueta con precios reales parciales |
 | `/tienda` | Catálogo | Placeholder hasta recibir la carpeta de productos |
 | `/reservar` | 3 pasos: tratamiento → día/franja → nombre; envía por WhatsApp | Funcional sin backend |

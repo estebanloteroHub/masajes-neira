@@ -7,9 +7,6 @@ import { gsap, ScrollTrigger } from "./gsap";
 
 let lenis: Lenis | null = null;
 
-/** Cabecera fija + barra de pestañas: margen al saltar a un ancla. */
-const ANCHOR_OFFSET = 140;
-
 /** Acceso a la instancia (p. ej. para bloquear el scroll con el menú abierto). */
 export function getLenis() {
   return lenis;
@@ -33,7 +30,9 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const instance = new Lenis({ lerp: 0.1, anchors: { offset: -ANCHOR_OFFSET } });
+    // Los saltos a anclas respetan el `scroll-margin-top` de globals.css (cabecera + pestañas):
+    // no hace falta un offset extra, o se sumarían los dos.
+    const instance = new Lenis({ lerp: 0.1, anchors: true });
     lenis = instance;
     instance.on("scroll", ScrollTrigger.update);
 
@@ -52,7 +51,7 @@ export function SmoothScroll() {
   useEffect(() => {
     const target = window.location.hash ? document.querySelector(window.location.hash) : null;
     if (target instanceof HTMLElement) {
-      lenis?.scrollTo(target, { offset: -ANCHOR_OFFSET, immediate: true, force: true });
+      lenis?.scrollTo(target, { immediate: true, force: true });
     } else {
       lenis?.scrollTo(0, { immediate: true, force: true });
     }

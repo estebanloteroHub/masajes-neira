@@ -14,22 +14,22 @@ export const media = {
   masajes: { src: unsplash("photo-1741522509438-a120c0bb5e88"), alt: "Manos presionando la espalda durante un masaje" },
   facial: { src: unsplash("photo-1643684391140-c5056cfd3436"), alt: "Rostro con la piel luminosa e hidratada" },
   corporal: { src: unsplash("photo-1618768638775-4e4b35be986e"), alt: "Curva suave de una duna de arena" },
-  rituales: { src: unsplash("photo-1600334129128-685c5582fd35"), alt: "Piedras calientes sobre la espalda junto a flores blancas" },
 
   // Tratamientos
   relajante: { src: unsplash("photo-1639162906614-0603b0ae95fd"), alt: "Masaje relajante en la parte alta de la espalda" },
   descontracturante: { src: unsplash("photo-1741522509438-a120c0bb5e88"), alt: "Presión profunda sobre la espalda" },
   corporalCompleto: { src: unsplash("photo-1745327883508-b6cd32e5dde5"), alt: "Mano deslizándose por la espalda" },
   drenaje: { src: unsplash("photo-1790244145889-d5994927847b"), alt: "Mano presionando suavemente la zona lumbar" },
-  maderoterapia: { src: "/images/services/maderoterapia.webp", alt: "Rodillo de madera sobre la espalda" },
+  maderoterapia: { src: "/images/tratamientos/maderoterapia.webp", alt: "Rodillo de madera sobre la espalda" },
   vendas: { src: unsplash("photo-1748543668709-793b38a2810d"), alt: "Gotas de gel cosmético translúcido" },
   envolturas: { src: unsplash("photo-1748543668687-624e058c367c"), alt: "Gotas doradas de aceite corporal" },
   peeling: { src: unsplash("photo-1613451411906-8a16ffd17cc8"), alt: "Ondas de arena fina" },
   limpiezaBasica: { src: unsplash("photo-1761718210089-ba3bb5ccb54f"), alt: "Tratamiento facial en cabina" },
   limpiezaProfunda: { src: unsplash("photo-1761718209835-c8586b7dcac0"), alt: "Limpieza facial profunda" },
   ritualOro: { src: unsplash("photo-1611169035510-f9af52e6dbe2"), alt: "Aplicación de una mascarilla dorada" },
-  ritualNeira: { src: unsplash("photo-1598901986949-f593ff2a31a6"), alt: "Masaje a la luz de una vela" },
-  piedras: { src: unsplash("photo-1600334089648-b0d9d3028eb2"), alt: "Piedras volcánicas calientes sobre la espalda" },
+  diamond: { src: "/images/tratamientos/mascarilla-dorada.webp", alt: "Mascarilla dorada aplicada con pincel sobre el rostro" },
+  cocteles: { src: "/images/tratamientos/cabina-aparatologia.webp", alt: "Clienta en cabina con mascarilla durante un tratamiento con aparatología" },
+  peelings: { src: "/images/tratamientos/mascarilla-pincel.webp", alt: "Aplicación de un peeling con pincel" },
 
   // Landing
   signature: { src: unsplash("photo-1613657260232-046540a3c84e"), alt: "Rostro con láminas de pan de oro sobre la piel" },

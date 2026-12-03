@@ -4,8 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 import { buttonClasses } from "@/components/ui/Button";
-import { categories, findTreatment, treatmentsBy } from "@/content/treatments";
-import { formatDuration, formatPrice } from "@/lib/format";
+import { categories, findTreatment, fullName, treatmentsBy, type CategoryId, type Treatment } from "@/content/treatments";
+import { formatMeta, formatPrice } from "@/lib/format";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 type Slot = "mañana" | "tarde";
@@ -41,6 +41,8 @@ export function BookingFlow() {
   const preselected = findTreatment(params.get("t"));
 
   const [treatmentId, setTreatmentId] = useState<string | null>(preselected?.id ?? null);
+  const [categoryId, setCategoryId] = useState<CategoryId>(preselected?.category ?? categories[0].id);
+  const category = categories.find((c) => c.id === categoryId) ?? categories[0];
   const [step, setStep] = useState<1 | 2 | 3>(preselected ? 2 : 1);
   const [dateKey, setDateKey] = useState<string | null>(null);
   const [slot, setSlot] = useState<Slot | null>(null);
@@ -74,7 +76,7 @@ export function BookingFlow() {
     if (!treatment || !date || !slot || !name.trim()) return;
     const message = [
       `Hola, soy ${name.trim()}.`,
-      `Me gustaría reservar ${treatment.name} (${formatDuration(treatment.durationMin)}, ${formatPrice(treatment)})`,
+      `Me gustaría reservar ${describe(treatment)}`,
       `el ${longFmt.format(date)} por la ${slot}.`,
       note.trim() ? `Nota: ${note.trim()}` : "",
     ]
@@ -91,15 +93,33 @@ export function BookingFlow() {
         title="Tratamiento"
         current={step === 1}
         done={!!treatment}
-        summary={treatment && `${treatment.name}, ${formatDuration(treatment.durationMin)}, ${formatPrice(treatment)}`}
+        summary={treatment && describe(treatment)}
         onEdit={() => setStep(1)}
       >
-        <div className="grid gap-8">
+        <div
+          role="group"
+          aria-label="Tipo de tratamiento"
+          data-lenis-prevent-horizontal
+          className="no-scrollbar -mx-5 mb-6 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0"
+        >
           {categories.map((c) => (
-            <fieldset key={c.id}>
-              <legend className="mb-2 font-display text-2xl italic text-gold-deep">{c.name}</legend>
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={categoryId === c.id}
+              onClick={() => setCategoryId(c.id)}
+              className="flex h-11 shrink-0 items-center rounded-full border border-sand-300 px-4 text-sm transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+            >
+              {c.name}
+            </button>
+          ))}
+        </div>
+        <div className="grid gap-8">
+          {(category.groups ?? [{ id: undefined, name: category.name }]).map((g) => (
+            <fieldset key={g.id ?? category.id}>
+              <legend className="mb-2 font-display text-2xl italic text-gold-deep">{g.name}</legend>
               <div className="grid gap-2 sm:grid-cols-2">
-                {treatmentsBy(c.id).map((t) => (
+                {treatmentsBy(category.id, g.id).map((t) => (
                   <label
                     key={t.id}
                     className="flex min-h-16 cursor-pointer items-center justify-between gap-4 rounded-2xl border border-sand-300 bg-paper px-4 py-3 transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-sand-50 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-gold-deep"
@@ -112,11 +132,11 @@ export function BookingFlow() {
                       onChange={() => chooseTreatment(t.id)}
                       className="sr-only"
                     />
-                    <span>
+                    <span className="min-w-0">
                       <span className="block font-display text-lg leading-tight">{t.name}</span>
-                      <span className="text-sm text-stone">{formatDuration(t.durationMin)}</span>
+                      <span className="text-sm text-stone">{formatMeta(t)}</span>
                     </span>
-                    <span className="font-display text-lg tabular-nums">{formatPrice(t)}</span>
+                    <span className="shrink-0 font-display text-lg tabular-nums">{formatPrice(t)}</span>
                   </label>
                 ))}
               </div>
@@ -212,6 +232,13 @@ export function BookingFlow() {
       </Step>
     </div>
   );
+}
+
+/** “Ritual de Oro (1 h, 55 €)” para el resumen y el mensaje de WhatsApp. */
+function describe(t: Treatment) {
+  const meta = formatMeta(t);
+  const inline = meta ? `${meta.charAt(0).toLowerCase()}${meta.slice(1)}, ` : "";
+  return `${fullName(t)} (${inline}${formatPrice(t)})`;
 }
 
 type StepProps = {

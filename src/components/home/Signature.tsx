@@ -32,10 +32,12 @@ export function Signature() {
           <p className="mt-6 max-w-md text-lg text-stone">{t.summary}</p>
 
           <dl className="mt-10 flex max-w-md divide-x divide-sand-300 border-y border-sand-300">
-            <div className="flex-1 py-4 pr-4">
-              <dt className="text-sm text-stone">Duración</dt>
-              <dd className="font-display text-3xl">{formatDuration(t.durationMin)}</dd>
-            </div>
+            {t.durationMin && (
+              <div className="flex-1 py-4 pr-4">
+                <dt className="text-sm text-stone">Duración</dt>
+                <dd className="font-display text-3xl">{formatDuration(t.durationMin)}</dd>
+              </div>
+            )}
             <div className="flex-1 py-4 pl-4">
               <dt className="text-sm text-stone">Precio</dt>
               <dd className="font-display text-3xl tabular-nums">{formatPrice(t)}</dd>

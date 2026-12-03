@@ -8,7 +8,7 @@ import { categories, minPrice, treatmentsBy } from "@/content/treatments";
 import { formatEuro } from "@/lib/format";
 
 /**
- * Las cuatro familias de tratamientos como láminas a sangre que se apilan (sticky).
+ * Las familias de tratamientos como láminas a sangre que se apilan (sticky).
  * Al llegar la siguiente, la anterior se aleja y se oscurece.
  */
 export function Rituals() {
@@ -52,7 +52,7 @@ export function Rituals() {
         <h2 id="rituales-title" className="max-w-[12ch] text-h2">
           Elige por dónde empezar
         </h2>
-        <p className="max-w-xs text-stone">Cuatro familias de tratamientos. Precio cerrado, sin sorpresas.</p>
+        <p className="max-w-xs text-stone">Tres familias de tratamientos. Precio cerrado, sin sorpresas.</p>
       </div>
 
       <ul>
@@ -83,7 +83,12 @@ export function Rituals() {
                 <div className="shell absolute inset-x-0 bottom-0 grid gap-6 pb-28 md:grid-cols-12 md:items-end md:pb-16">
                   <div className="md:col-span-8">
                     <p className="font-display text-xl italic text-gold-light md:text-2xl">{cat.line}</p>
-                    <h3 id={`cat-${cat.id}`} className="mt-2 text-[clamp(4rem,19vw,13rem)] leading-[0.85] tracking-[-0.04em]">
+                    <h3
+                      id={`cat-${cat.id}`}
+                      className={`mt-2 leading-[0.85] tracking-[-0.04em] ${
+                        cat.name.length > 10 ? "text-[clamp(3.5rem,16vw,10rem)]" : "text-[clamp(4rem,19vw,13rem)]"
+                      }`}
+                    >
                       {cat.name}
                     </h3>
                   </div>

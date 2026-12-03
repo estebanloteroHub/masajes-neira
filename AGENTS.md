@@ -64,10 +64,10 @@ src/
     admin/                # panel de administración (maqueta, noindex). Layout propio, sin Lenis.
   components/
     site/  home/  treatments/  booking/  shop/  admin/  ui/  motion/
-  content/                # site.ts, treatments.ts, products.ts, media.ts  ← editar aquí los datos
+  content/                # site.ts, treatments.ts, christmas.ts, products.ts, media.ts  ← editar aquí los datos
   lib/                    # paths.ts, image-loader.ts, whatsapp.ts, format.ts
 public/brand/             # logo (máscaras PNG para colorear con CSS)
-docs/                     # diseño, arquitectura, contenido pendiente, archivo histórico
+docs/                     # diseño, arquitectura, contenido pendiente
 ```
 
 Reglas: componentes de servidor por defecto; `'use client'` solo en hojas interactivas o animadas.
@@ -95,8 +95,12 @@ arena como textura, fotografía cálida y táctil. El motivo de marca es el **c�
 
 ## 6. Contenido y placeholders
 
-- Precios/duraciones reales: los de `ESTIMACIÓN ESTÉTICA - Hoja 1.csv` (carpeta superior) ya están en
-  `src/content/treatments.ts`. Lo que no venga de ahí lleva `placeholder: true`.
+- **Rituales faciales (fuente oficial):** hoja «Carta de tratamientos faciales y precios» en Claude Sheets
+  (pestañas Rituales, Limpiezas, Cócteles, Peelings, Programas y Extras). Si cambia un precio allí,
+  se actualiza a mano en `src/content/treatments.ts` (bonos y programas ya calculados por la hoja).
+- Masajes y corporal: `ESTIMACIÓN ESTÉTICA - Hoja 1.csv` (carpeta superior). Lo que no venga de ninguna
+  de las dos fuentes lleva `placeholder: true`.
+- Campañas de temporada (p. ej. Navidad) en `src/content/christmas.ts`, con `enabled` para retirarlas.
 - Fotos: Unsplash (licencia libre) enlazadas en `src/content/media.ts`. Se sustituirán por fotos propias.
 - Todo dato pendiente (dirección, teléfono, horario, textos legales, catálogo) se lista en `docs/contenido.md`.
 - Nunca copiar textos ni imágenes de las webs de referencia.

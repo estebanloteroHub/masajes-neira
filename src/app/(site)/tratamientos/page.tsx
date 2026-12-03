@@ -4,7 +4,7 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Tratamientos",
-  description: "Masajes, faciales, corporales y rituales con precio cerrado. Reserva en dos pasos.",
+  description: "Masajes, rituales faciales y tratamientos corporales con precio cerrado. Reserva en dos pasos.",
 };
 
 export default function TreatmentsPage() {

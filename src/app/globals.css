@@ -15,6 +15,8 @@
   --color-gold-deep: #7c6034;
   --color-ink: #1e1a15;
   --color-stone: #6f655a;
+  /* Temporada: verde pino de la campaña de Navidad */
+  --color-pine: #14291f;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-silk: cubic-bezier(0.65, 0, 0.35, 1);

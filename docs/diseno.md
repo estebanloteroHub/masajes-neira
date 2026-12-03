@@ -35,6 +35,7 @@ Lo memorable se concentra en el hero (portal que se abre al hacer scroll). El re
 | `gold-deep` | `#7C6034` | Oro para texto pequeño (contraste AA sobre blanco) |
 | `ink` | `#1E1A15` | Texto principal, botón principal |
 | `stone` | `#6F655A` | Texto secundario |
+| `pine` | `#14291F` | Solo campañas de temporada (Navidad): fondo del banner regalo, con texto en blanco y `gold-light` |
 
 Degradado metálico (`.text-gold` / `.bg-gold`): `#8C6A35 → #D4B677 → #A07D45 → #E6CF98 → #8C6A35`.
 Usarlo solo en piezas grandes (logotipo del pie, filetes destacados), nunca en párrafos.
@@ -67,6 +68,7 @@ h2 `clamp(2rem, 6.5vw, 4.25rem)`, h3 `1.5rem–2rem`, cuerpo `1rem`, pequeño `0
 | Manifiesto | Palabras pasan de `sand-400` a `ink` con el scroll | Lectura pausada, ritmo de spa |
 | Rituales | Tarjetas apiladas `sticky`; la anterior se reduce y oscurece | Muy visual en móvil, sin carruseles |
 | Carta | Fila → “Detalles” despliega imagen y descripción | Respuesta a una acción del usuario |
+| Navidad | Las 3 experiencias regalo cuelgan como adornos: bajan los hilos, se dibuja el círculo abierto y se balancean una vez | Temporada sin romper la marca: el portal del logo hecho adorno |
 
 Duraciones 0.6–1.4 s, `power3.out` / `expo.out`. Con `prefers-reduced-motion`: sin pin, sin scrub, todo visible.
 

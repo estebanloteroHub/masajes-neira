@@ -11,9 +11,9 @@ export const site = {
   /** Provisional */
   address: "Dirección por confirmar, Valladolid",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Valladolid",
-  /** Provisional: número internacional sin “+” */
-  whatsapp: "34600000000",
-  phoneLabel: "+34 600 000 000",
+  /** Teléfono de reservas de las tarjetas regalo. WhatsApp: confirmar que es el mismo número. */
+  whatsapp: "34654051964",
+  phoneLabel: "654 051 964",
   whatsappDefaultMessage: "Hola, me gustaría reservar una cita en Neira.",
   instagram: "https://www.instagram.com/",
   hours: [
