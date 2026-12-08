@@ -68,6 +68,7 @@ src/
   lib/                    # paths.ts, image-loader.ts, whatsapp.ts, format.ts
 public/brand/             # logo (máscaras PNG para colorear con CSS)
 docs/                     # diseño, arquitectura, contenido pendiente
+material/                 # entrada de Carol: precios, textos, fotos, diseños y campañas (ver su README)
 ```
 
 Reglas: componentes de servidor por defecto; `'use client'` solo en hojas interactivas o animadas.
@@ -102,6 +103,8 @@ arena como textura, fotografía cálida y táctil. El motivo de marca es el **c�
   de las dos fuentes lleva `placeholder: true`.
 - Campañas de temporada (p. ej. Navidad) en `src/content/christmas.ts`, con `enabled` para retirarlas.
 - Fotos: Unsplash (licencia libre) enlazadas en `src/content/media.ts`. Se sustituirán por fotos propias.
+- **`material/`** es la carpeta donde Carol deja el material nuevo. Antes de tocar contenido, revisa si hay
+  algo ahí más reciente que lo que hay en `src/content/`. No se sirve en la web: se copia/optimiza a mano.
 - Todo dato pendiente (dirección, teléfono, horario, textos legales, catálogo) se lista en `docs/contenido.md`.
 - Nunca copiar textos ni imágenes de las webs de referencia.
 
