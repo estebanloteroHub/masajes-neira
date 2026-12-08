@@ -4,8 +4,8 @@ import { media, type Media } from "./media";
  * Carta de tratamientos.
  *
  * Fuentes oficiales:
- * - Rituales faciales: hoja «Carta de tratamientos faciales y precios» (Claude Sheets, revisión 19,
- *   3 dic 2026): pestañas Rituales, Limpiezas, Cócteles, Peelings, Programas y Extras.
+ * - Rituales faciales: hoja «Carta de tratamientos faciales y precios» (Claude Sheets), exportada por
+ *   Carol en `material/precios/precios-faciales-2026-12.csv` y su PDF para clientas (diciembre 2026).
  *   Precios con IVA incluido. Los bonos ya llevan el 15 % de descuento de la hoja.
  * - Masajes y corporal: CSV «ESTIMACIÓN ESTÉTICA - Hoja 1».
  * Lo marcado `placeholder: true` es propuesta de maqueta, pendiente de confirmar.
@@ -40,6 +40,8 @@ export type PriceOption = {
 
 export type Treatment = {
   id: string;
+  /** true = pendiente de que Carol lo confirme: no se muestra en la web */
+  pending?: boolean;
   category: CategoryId;
   group?: string;
   name: string;
@@ -69,6 +71,13 @@ export type Treatment = {
   placeholder?: boolean;
 };
 
+/**
+ * El centro aún no tiene Meso Skin Dual (material/textos/pendiente.md). Mientras sea `false` no se
+ * muestran sus precios, bonos ni el extra. Al cambiarlo a `true` vuelve todo, sin tocar nada más.
+ */
+export const MESO_SKIN_DUAL = false;
+const conMeso = <T,>(item: T): T[] => (MESO_SKIN_DUAL ? [item] : []);
+
 export const categories: Category[] = [
   { id: "masajes", name: "Masajes", line: "Soltar lo que pesa.", image: media.masajes },
   {
@@ -82,7 +91,9 @@ export const categories: Category[] = [
       {
         id: "cocteles",
         name: "Cócteles",
-        line: "Activos concentrados: sin agujas con Meso Skin Dual o en profundidad con Dermapen.",
+        line: MESO_SKIN_DUAL
+          ? "Activos concentrados: sin agujas con Meso Skin Dual o en profundidad con Dermapen."
+          : "Activos concentrados que llegan en profundidad con Dermapen.",
         image: media.cocteles,
       },
       { id: "peelings", name: "Peelings", line: "De más suave a más intenso. Mejor en otoño e invierno.", image: media.peelings },
@@ -92,19 +103,25 @@ export const categories: Category[] = [
   { id: "corporal", name: "Corporal", line: "Modelar, drenar, renovar.", image: media.corporal },
 ];
 
-// Cada cóctel incluye limpieza, cóctel, mascarilla de gel y crema (hoja Cócteles, fila 1).
+// Cada cóctel incluye limpieza, exfoliación, cóctel, mascarilla de gel y crema (PDF, pág. 4).
 const coctelIncludes = (activos: string) => [
-  "Limpieza previa",
+  "Limpieza y exfoliación",
   `Cóctel: ${activos}`,
   "Mascarilla de gel Naturnua",
   "Crema de cierre",
 ];
 const MESO = "Con Meso Skin Dual (sin agujas)";
 const DERMAPEN = "Con Dermapen";
-const DERMAPEN_NANO = "Con Dermapen, cabezal nano";
-const PEELING_EXTRA: PriceOption = { label: "Como extra en un ritual", price: 15, add: true };
+const PEELING_EXTRA: PriceOption = { label: "Como extra en una limpieza o un ritual", price: 15, add: true };
+// Packs de peeling (dic. 2026): suelta 55 €, bono de 4 a 50 €/sesión; Dermapen +20 € y Meso +12 € por sesión.
+const PEELING_PACK = { sessions: 4, price: 200 };
+const PEELING_PACK_OPTIONS: PriceOption[] = [
+  { label: "Bono 4 sesiones con Dermapen", price: 220 },
+  ...conMeso({ label: "Bono 4 sesiones con Meso Skin Dual", price: 212 }),
+];
+const PEELING_NOTE = "La primera prueba de Dermapen es gratis, otro día que el peeling.";
 
-export const treatments: Treatment[] = [
+const allTreatments: Treatment[] = [
   // — Masajes
   {
     id: "masaje-relajante",
@@ -152,7 +169,7 @@ export const treatments: Treatment[] = [
     frequency: "Cada 10–15 días",
     pack: { sessions: 6, price: 299 },
     options: [
-      { label: MESO, price: 71 },
+      ...conMeso({ label: MESO, price: 71 }),
       { label: DERMAPEN, price: 79 },
     ],
     image: media.diamond,
@@ -169,7 +186,7 @@ export const treatments: Treatment[] = [
     includes: ["Masaje con guante lifting", "Crema Aurum para cerrar"],
     frequency: "Cada 15 días, o una sesión 2–3 días antes del evento",
     pack: { sessions: 4, price: 184 },
-    options: [{ label: MESO, price: 67 }],
+    options: [...conMeso({ label: MESO, price: 67 })],
     image: media.ritualOro,
   },
   {
@@ -188,7 +205,7 @@ export const treatments: Treatment[] = [
     ],
     frequency: "Cada 15–21 días",
     pack: { sessions: 4, price: 199 },
-    options: [{ label: MESO, price: 71 }],
+    options: [...conMeso({ label: MESO, price: 71 })],
     note: "Un hormigueo leve de 1–2 días es normal. 24 h sin maquillaje ni sol y SPF 50 a diario.",
   },
   {
@@ -204,7 +221,7 @@ export const treatments: Treatment[] = [
     frequency: "Cada 15–21 días",
     pack: { sessions: 6, price: 299 },
     options: [
-      { label: MESO, price: 71 },
+      ...conMeso({ label: MESO, price: 71 }),
       { label: DERMAPEN, price: 79 },
     ],
   },
@@ -226,7 +243,7 @@ export const treatments: Treatment[] = [
     frequency: "Cada 15 días",
     pack: { sessions: 6, price: 279 },
     options: [
-      { label: MESO, price: 67 },
+      ...conMeso({ label: MESO, price: 67 }),
       { label: DERMAPEN, price: 75 },
     ],
   },
@@ -243,12 +260,13 @@ export const treatments: Treatment[] = [
     frequency: "Cada 7–10 días",
     pack: { sessions: 6, price: 174 },
     options: [
-      { label: MESO, price: 47 },
+      ...conMeso({ label: MESO, price: 47 }),
       { label: "Como añadido a otro ritual", price: 20, add: true },
     ],
   },
   {
     id: "alginato-antiedad",
+    pending: true,
     category: "facial",
     group: "rituales",
     name: "Alginato Antiedad",
@@ -258,7 +276,7 @@ export const treatments: Treatment[] = [
     forWhom: "Piel madura o con falta de firmeza.",
     frequency: "Cada 7–15 días",
     pack: { sessions: 4, price: 129 },
-    options: [{ label: MESO, price: 51 }],
+    options: [...conMeso({ label: MESO, price: 51 })],
   },
   {
     id: "alginato-vitaminas",
@@ -271,10 +289,11 @@ export const treatments: Treatment[] = [
     forWhom: "Piel apagada, seca, fumadora o cansada.",
     frequency: "Cada 7–15 días",
     pack: { sessions: 4, price: 129 },
-    options: [{ label: MESO, price: 51 }],
+    options: [...conMeso({ label: MESO, price: 51 })],
   },
   {
     id: "alginato-aclarante",
+    pending: true,
     category: "facial",
     group: "rituales",
     name: "Alginato Aclarante",
@@ -284,7 +303,7 @@ export const treatments: Treatment[] = [
     forWhom: "Piel con manchas o tono desigual.",
     frequency: "Cada 15 días",
     pack: { sessions: 6, price: 209 },
-    options: [{ label: MESO, price: 54 }],
+    options: [...conMeso({ label: MESO, price: 54 })],
     note: "Mejor en otoño e invierno. SPF 50 a diario.",
   },
   {
@@ -298,7 +317,7 @@ export const treatments: Treatment[] = [
     forWhom: "Piel sensible, con rojeces o después de un tratamiento intenso.",
     frequency: "Cada 7–15 días",
     pack: { sessions: 4, price: 129 },
-    options: [{ label: MESO, price: 51 }],
+    options: [...conMeso({ label: MESO, price: 51 })],
   },
 
   // — Rituales faciales · Limpiezas
@@ -343,7 +362,7 @@ export const treatments: Treatment[] = [
     id: "limpieza-sensible",
     category: "facial",
     group: "limpiezas",
-    name: "Limpieza piel sensible",
+    name: "Limpieza piel sensible o con cuperosis",
     durationMin: 50,
     price: 39,
     summary: "Limpieza suave, sin frotar, para pieles que se enrojecen con facilidad.",
@@ -376,34 +395,35 @@ export const treatments: Treatment[] = [
     pack: { sessions: 4, price: 184 },
   },
 
-  // — Rituales faciales · Cócteles (precio con Meso Skin Dual; el bono también)
+  // — Rituales faciales · Cócteles. Se aplican siempre con Dermapen o con Meso Skin Dual: se muestra el
+  //   precio final con Dermapen. El bono de la hoja se calcula con Meso, así que solo sale si hay Meso.
   {
     id: "coctel-vitaminas",
     category: "facial",
     group: "cocteles",
     name: "Vitaminas",
-    detail: "Con Meso Skin Dual",
-    price: 54,
+    detail: "Con Dermapen",
+    price: 62,
     summary: "Luz, efecto antioxidante y tono más uniforme.",
     forWhom: "Piel apagada, cansada o fumadora.",
     includes: coctelIncludes("3 % vitamina C y 2 % niacinamida"),
     frequency: "Cada 15 días (con Dermapen, cada 3–4 semanas)",
-    pack: { sessions: 4, price: 179 },
-    options: [{ label: DERMAPEN, price: 62 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 4, price: 179 } : undefined,
+    options: [...conMeso({ label: MESO, price: 54 })],
   },
   {
     id: "coctel-bb-glow",
     category: "facial",
     group: "cocteles",
     name: "Meso BB Glow",
-    detail: "Con Meso Skin Dual",
-    price: 57,
+    detail: "Con Dermapen, cabezal nano",
+    price: 65,
     summary: "Efecto buena cara: unifica el tono y da luz con un toque de color.",
     forWhom: "Tono apagado o desigual. Antes de vacaciones o de un evento.",
     includes: coctelIncludes("sérum con color"),
     frequency: "Cada 7–15 días",
-    pack: { sessions: 4, price: 189 },
-    options: [{ label: DERMAPEN_NANO, price: 65 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 4, price: 189 } : undefined,
+    options: [...conMeso({ label: MESO, price: 57 })],
     note: "24 h sin lavar con agua ni maquillar, para que el color se fije.",
   },
   {
@@ -411,56 +431,56 @@ export const treatments: Treatment[] = [
     category: "facial",
     group: "cocteles",
     name: "D-Skin",
-    detail: "Con Meso Skin Dual",
-    price: 54,
+    detail: "Con Dermapen",
+    price: 62,
     summary: "Ayuda a la piel a recuperar su propia vitamina D y mejora tono y textura.",
     forWhom: "Piel apagada en invierno, con poco sol o trabajo en interior.",
     includes: coctelIncludes("fructooligosacáridos, glicoproteínas y bioflavonoides"),
     frequency: "Cada 15 días (con Dermapen, cada 3–4 semanas)",
-    pack: { sessions: 4, price: 179 },
-    options: [{ label: DERMAPEN, price: 62 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 4, price: 179 } : undefined,
+    options: [...conMeso({ label: MESO, price: 54 })],
   },
   {
     id: "coctel-reafirmante",
     category: "facial",
     group: "cocteles",
     name: "Reafirmante",
-    detail: "Con Meso Skin Dual",
-    price: 57,
+    detail: "Con Dermapen",
+    price: 65,
     summary: "Firmeza para la piel con flacidez.",
     forWhom: "Piel madura o con flacidez.",
     includes: coctelIncludes("células madre de manzana y de argán"),
     frequency: "Cada 15 días (con Dermapen, cada 3–4 semanas)",
-    pack: { sessions: 6, price: 289 },
-    options: [{ label: DERMAPEN, price: 65 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 6, price: 289 } : undefined,
+    options: [...conMeso({ label: MESO, price: 57 })],
   },
   {
     id: "coctel-proteoglycans",
     category: "facial",
     group: "cocteles",
     name: "Proteoglycans",
-    detail: "Con Meso Skin Dual",
-    price: 57,
+    detail: "Con Dermapen",
+    price: 65,
     summary: "Hidratación profunda, firmeza y efecto antiglicación. Antioxidante y muy buena preventiva.",
     forWhom: "Piel madura, seca, deshidratada o fotoenvejecida.",
     includes: coctelIncludes("proteoglicanos"),
     frequency: "Cada 7–15 días (con Dermapen, cada 3–4 semanas)",
-    pack: { sessions: 5, price: 239 },
-    options: [{ label: DERMAPEN, price: 65 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 5, price: 239 } : undefined,
+    options: [...conMeso({ label: MESO, price: 57 })],
   },
   {
     id: "coctel-tranex-white",
     category: "facial",
     group: "cocteles",
     name: "Tranex White",
-    detail: "Con Meso Skin Dual",
-    price: 61,
+    detail: "Con Dermapen",
+    price: 69,
     summary: "Para manchas, melasma y tono desigual.",
     forWhom: "Piel con manchas o melasma.",
     includes: coctelIncludes("5 % ácido tranexámico y 5 % niacinamida"),
     frequency: "Cada 15 días (con Dermapen, cada 3–4 semanas)",
-    pack: { sessions: 6, price: 309 },
-    options: [{ label: DERMAPEN, price: 69 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 6, price: 309 } : undefined,
+    options: [...conMeso({ label: MESO, price: 61 })],
     note: "Mejor en otoño e invierno. SPF 50 a diario, imprescindible.",
   },
   {
@@ -468,14 +488,14 @@ export const treatments: Treatment[] = [
     category: "facial",
     group: "cocteles",
     name: "Despigmentante",
-    detail: "Con Meso Skin Dual",
-    price: 61,
+    detail: "Con Dermapen",
+    price: 69,
     summary: "Aclara las manchas y unifica el tono.",
     forWhom: "Manchas de sol, léntigos o tono desigual.",
     includes: coctelIncludes("4 % Melavoid y 5 % niacinamida"),
     frequency: "Cada 15 días (con Dermapen, cada 3–4 semanas)",
-    pack: { sessions: 6, price: 309 },
-    options: [{ label: DERMAPEN, price: 69 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 6, price: 309 } : undefined,
+    options: [...conMeso({ label: MESO, price: 61 })],
     note: "SPF 50 a diario.",
   },
   {
@@ -483,14 +503,14 @@ export const treatments: Treatment[] = [
     category: "facial",
     group: "cocteles",
     name: "C-Retinal",
-    detail: "Con Meso Skin Dual",
-    price: 61,
+    detail: "Con Dermapen, cabezal nano",
+    price: 69,
     summary: "Antifotoenvejecimiento: arrugas, manchas de sol y textura.",
     forWhom: "Piel fotoenvejecida.",
     includes: coctelIncludes("retinal y vitamina C"),
     frequency: "Cada 15–21 días",
-    pack: { sessions: 5, price: 254 },
-    options: [{ label: DERMAPEN_NANO, price: 69 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 5, price: 254 } : undefined,
+    options: [...conMeso({ label: MESO, price: 61 })],
     note: "Solo en otoño e invierno. No en embarazo ni lactancia.",
   },
   {
@@ -498,14 +518,14 @@ export const treatments: Treatment[] = [
     category: "facial",
     group: "cocteles",
     name: "Exoskin",
-    detail: "Con Meso Skin Dual",
-    price: 64,
+    detail: "Con Dermapen, cabezal nano",
+    price: 72,
     summary: "Antiedad intensivo: firmeza, arrugas, textura y manchas.",
     forWhom: "Piel madura.",
     includes: coctelIncludes("exosomas y retinal"),
     frequency: "Cada 15–21 días",
-    pack: { sessions: 5, price: 269 },
-    options: [{ label: DERMAPEN_NANO, price: 72 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 5, price: 269 } : undefined,
+    options: [...conMeso({ label: MESO, price: 64 })],
     note: "No en embarazo ni lactancia.",
   },
   {
@@ -513,14 +533,14 @@ export const treatments: Treatment[] = [
     category: "facial",
     group: "cocteles",
     name: "Placent.5",
-    detail: "Con Meso Skin Dual",
-    price: 67,
+    detail: "Con Dermapen",
+    price: 75,
     summary: "Regeneración máxima: marcas recientes de acné, cicatrices y piel dañada o envejecida.",
     forWhom: "Todas las pieles, también las sensibles.",
     includes: coctelIncludes("5 factores de crecimiento de origen vegetal"),
     frequency: "Cada 15 días (con Dermapen, cada 3–4 semanas)",
-    pack: { sessions: 5, price: 279 },
-    options: [{ label: DERMAPEN, price: 75 }],
+    pack: MESO_SKIN_DUAL ? { sessions: 5, price: 279 } : undefined,
+    options: [...conMeso({ label: MESO, price: 67 })],
   },
 
   // — Rituales faciales · Peelings (de más suave a más intenso)
@@ -530,25 +550,29 @@ export const treatments: Treatment[] = [
     group: "peelings",
     name: "Ácido láctico",
     detail: "El más suave",
-    price: 45,
+    price: 55,
     summary: "Líneas finas y de expresión, con efecto flash.",
     forWhom: "Pieles sensibles y primeras veces.",
     frequency: "Cada 15 días",
-    pack: { sessions: 4, price: 149 },
-    options: [PEELING_EXTRA],
+    pack: PEELING_PACK,
+    options: [...PEELING_PACK_OPTIONS, PEELING_EXTRA],
+    note: PEELING_NOTE,
+    image: media.peelingLactico,
   },
   {
     id: "peeling-succinico",
     category: "facial",
     group: "peelings",
-    name: "Ácido succínico",
+    name: "Ácido succínico 5 %",
     detail: "Calmante",
-    price: 45,
+    price: 55,
     summary: "Antiinflamatorio: calma las pieles reactivas y reduce las rojeces.",
     forWhom: "Pieles sensibles, reactivas o con rojeces.",
     frequency: "Cada 15 días",
-    pack: { sessions: 4, price: 149 },
-    options: [PEELING_EXTRA],
+    pack: PEELING_PACK,
+    options: [...PEELING_PACK_OPTIONS, PEELING_EXTRA],
+    note: PEELING_NOTE,
+    image: media.peelingSuccinico,
   },
   {
     id: "peeling-mandelico",
@@ -556,25 +580,29 @@ export const treatments: Treatment[] = [
     group: "peelings",
     name: "Ácido mandélico",
     detail: "Grasa y acné",
-    price: 49,
+    price: 55,
     summary: "Piel grasa, poro dilatado, manchas de sol, acné y marcas.",
     forWhom: "Piel grasa, acneica o con manchas. Bien tolerado también en pieles oscuras.",
     frequency: "Cada 15 días",
-    pack: { sessions: 6, price: 244 },
-    options: [PEELING_EXTRA],
+    pack: PEELING_PACK,
+    options: [...PEELING_PACK_OPTIONS, PEELING_EXTRA],
+    note: PEELING_NOTE,
+    image: media.peelingMandelico,
   },
   {
     id: "peeling-glicoferulico",
     category: "facial",
     group: "peelings",
-    name: "Glicoferúlico",
+    name: "Glico-Ferulic",
     detail: "Antiedad con luz",
-    price: 49,
+    price: 55,
     summary: "Estimula colágeno y elastina y quita el exceso de grasa.",
     forWhom: "Piel mixta, grasa o madura con poros.",
     frequency: "Cada 15 días",
-    pack: { sessions: 4, price: 164 },
-    options: [PEELING_EXTRA],
+    pack: PEELING_PACK,
+    options: [...PEELING_PACK_OPTIONS, PEELING_EXTRA],
+    note: PEELING_NOTE,
+    image: media.peelingGlicoFerulic,
   },
   {
     id: "peeling-tranexamico",
@@ -582,40 +610,44 @@ export const treatments: Treatment[] = [
     group: "peelings",
     name: "Ácido tranexámico",
     detail: "Manchas",
-    price: 49,
+    price: 55,
     summary: "Manchas oscuras persistentes, marcas de acné, tono desigual y piel apagada.",
     forWhom: "Piel con manchas o melasma.",
     frequency: "Cada 15 días",
-    pack: { sessions: 6, price: 244 },
-    options: [PEELING_EXTRA],
-    note: "SPF 50 a diario, imprescindible.",
+    pack: PEELING_PACK,
+    options: PEELING_PACK_OPTIONS,
+    note: `SPF 50 a diario, imprescindible. ${PEELING_NOTE}`,
+    image: media.peelingTranexamico,
   },
   {
     id: "peeling-piruvico",
     category: "facial",
     group: "peelings",
-    name: "Ácido pirúvico",
+    name: "Ácido pirúvico 20 %",
     detail: "Flacidez y arrugas",
-    price: 52,
+    price: 55,
     summary: "Para la piel átona, con flacidez o arrugas: rejuvenece.",
     forWhom: "Piel madura o apagada, no sensible.",
     frequency: "Cada 15–21 días",
-    pack: { sessions: 4, price: 174 },
-    options: [PEELING_EXTRA],
-    note: "Pica más que los anteriores.",
+    pack: PEELING_PACK,
+    options: PEELING_PACK_OPTIONS,
+    note: `Pica más que los anteriores. ${PEELING_NOTE}`,
+    image: media.peelingPiruvico,
   },
   {
     id: "peeling-triacidos",
     category: "facial",
     group: "peelings",
-    name: "Triácidos",
+    name: "Triácidos Derma Peel Pro",
     detail: "El más intenso",
-    price: 59,
+    price: 55,
     summary: "Arrugas profundas y manchas oscuras, con valoración previa.",
     forWhom: "A partir de 25 años, piel no sensible.",
     frequency: "Cada 21–30 días",
-    pack: { sessions: 4, price: 199 },
-    note: "No en embarazo. Puede descamar unos días. SPF 50 imprescindible.",
+    pack: PEELING_PACK,
+    options: [...conMeso({ label: "Bono 4 sesiones con Meso Skin Dual", price: 212 })],
+    note: "Sin Dermapen durante el ciclo. No en embarazo. Puede descamar unos días. SPF 50 imprescindible.",
+    image: media.peelingTriacidos,
   },
 
   // — Rituales faciales · Programas (sesiones alternas cada 15 días)
@@ -625,8 +657,8 @@ export const treatments: Treatment[] = [
     group: "programas",
     name: "Antimanchas",
     sessions: 6,
-    price: 299,
-    priceBefore: 354,
+    price: 314,
+    priceBefore: 372,
     summary: "Peelings y cócteles alternos para aclarar manchas, melasma y marcas de acné.",
     forWhom: "Manchas, melasma o marcas de acné. Mejor en otoño e invierno.",
     includes: ["3 peelings de ácido tranexámico", "3 cócteles Tranex White con Dermapen"],
@@ -638,8 +670,8 @@ export const treatments: Treatment[] = [
     group: "programas",
     name: "Antiacné y poros",
     sessions: 6,
-    price: 239,
-    priceBefore: 286,
+    price: 259,
+    priceBefore: 310,
     summary: "Peelings y limpiezas alternos para piel grasa, poros y granitos.",
     forWhom: "Piel grasa, con poros o granitos.",
     includes: ["4 peelings de ácido mandélico", "2 limpiezas profundas depurativas"],
@@ -651,8 +683,8 @@ export const treatments: Treatment[] = [
     group: "programas",
     name: "Antiedad intensivo",
     sessions: 6,
-    price: 354,
-    priceBefore: 420,
+    price: 359,
+    priceBefore: 426,
     summary: "Peeling y Diamond Lift Pro con Dermapen para tratar flacidez y arrugas.",
     forWhom: "Flacidez y arrugas. Mejor en otoño e invierno.",
     includes: ["2 peelings de ácido pirúvico", "4 Diamond Lift Pro con Dermapen"],
@@ -664,8 +696,8 @@ export const treatments: Treatment[] = [
     group: "programas",
     name: "Piel sensible y rojeces",
     sessions: 6,
-    price: 214,
-    priceBefore: 258,
+    price: 249,
+    priceBefore: 298,
     summary: "Peelings calmantes y alginatos para una piel que deja de reaccionar.",
     forWhom: "Rojeces, cuperosis leve o piel reactiva.",
     includes: ["4 peelings de ácido succínico", "2 Alginatos Refrescantes"],
@@ -677,8 +709,8 @@ export const treatments: Treatment[] = [
     group: "programas",
     name: "Luz para un evento",
     sessions: 2,
-    price: 84,
-    priceBefore: 100,
+    price: 89,
+    priceBefore: 110,
     summary: "Peeling flash y Ritual de Oro unos días antes de la fecha.",
     forWhom: "Bodas, comuniones, cenas y fiestas.",
     includes: ["1 peeling de ácido láctico", "1 Ritual de Oro, unos días antes del evento"],
@@ -752,17 +784,22 @@ export const treatments: Treatment[] = [
   },
 ];
 
-/** Extras para sumar a cualquier ritual facial (hoja, pestaña Extras). */
+/** Lo que se muestra: todo menos lo pendiente de confirmar. */
+export const treatments = allTreatments.filter((t) => !t.pending);
+
+/** Extras para sumar a cualquier ritual facial (PDF, pág. 11, y CSV de diciembre 2026). */
 export const facialExtras: { name: string; line: string; price: number }[] = [
-  { name: "Meso Skin Dual", line: "Mesoterapia sin agujas: los activos entran sin dolor ni rojeces.", price: 12 },
-  { name: "Dermapen", line: "Microagujas que llevan los activos más hondo y estimulan colágeno.", price: 20 },
-  { name: "Guante lifting", line: "Microcorriente que tonifica los músculos de la cara.", price: 10 },
-  { name: "Eye Lift", line: "Protocolo de mirada al final de tu ritual.", price: 20 },
-  { name: "Velo Utsukusy", line: "Para cerrar: hidratante, tensor o relleno de arrugas.", price: 10 },
+  { name: "Dermapen", line: "Microagujas con luz LED: los activos entran más hondo y estimulan colágeno.", price: 20 },
+  ...conMeso({ name: "Meso Skin Dual", line: "Mesoterapia sin agujas: los activos entran sin dolor ni rojeces.", price: 12 }),
+  { name: "Eye Lift", line: "Tratamiento de mirada al final de cualquier ritual.", price: 20 },
+  { name: "Radiofrecuencia facial", line: "Reafirma y tensa sin agujas. No el mismo día que Dermapen o peeling.", price: 15 },
+  { name: "Peeling suave", line: "Láctico, succínico, mandélico o Glico-Ferulic, en tu limpieza o ritual.", price: 15 },
+  { name: "Guante lifting", line: "Microcorriente que tonifica y da efecto lifting. No con Dermapen.", price: 10 },
+  { name: "Velo Utsukusy", line: "Para cerrar: hidratante, lifting, ácido hialurónico o antiarrugas.", price: 10 },
   { name: "Mascarilla de alginato", line: "Antiedad, vitaminas o aclarante como último paso.", price: 10 },
-  { name: "Ampolla Lifting Cocktail", line: "Lifting inmediato antes de un evento.", price: 6 },
-  { name: "Ampolla DMAE", line: "Efecto tensor para la flacidez.", price: 5 },
-  { name: "Contorno de ojos", line: "Hidrata y descongestiona la mirada.", price: 6 },
+  { name: "Ampolla Lifting Cocktail", line: "Efecto flash antes de un evento.", price: 6 },
+  { name: "Contorno de ojos", line: "Alissi Brontë: hidrata y descongestiona la mirada.", price: 6 },
+  { name: "Ampolla DMAE 3 %", line: "Efecto tensor para la flacidez.", price: 5 },
 ];
 
 export const signatureTreatmentId = "ritual-oro";

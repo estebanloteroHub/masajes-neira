@@ -2,7 +2,14 @@
  * Banco de imágenes del sitio. Placeholders de Unsplash (licencia gratuita) y fotos locales.
  * Para sustituir una foto: cambia `src` aquí; los componentes no se tocan.
  */
-export type Media = { src: string; alt: string };
+export type Media = {
+  src: string;
+  alt: string;
+  /** "contain" para fotos de producto recortadas: se ven enteras sobre el fondo arena */
+  fit?: "contain";
+};
+
+const producto = (file: string, alt: string): Media => ({ src: `/images/productos/${file}.webp`, alt, fit: "contain" });
 
 const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop`;
 
@@ -30,6 +37,15 @@ export const media = {
   diamond: { src: "/images/tratamientos/mascarilla-dorada.webp", alt: "Mascarilla dorada aplicada con pincel sobre el rostro" },
   cocteles: { src: "/images/tratamientos/cabina-aparatologia.webp", alt: "Clienta en cabina con mascarilla durante un tratamiento con aparatología" },
   peelings: { src: "/images/tratamientos/mascarilla-pincel.webp", alt: "Aplicación de un peeling con pincel" },
+
+  // Productos de cabina (fotos propias, material/fotos/productos)
+  peelingLactico: producto("peeling-lactico", "Frasco de peeling de ácido láctico al 30 % de Utsukusy"),
+  peelingSuccinico: producto("peeling-succinico", "Frasco de peeling de ácido succínico al 5 % de Utsukusy"),
+  peelingMandelico: producto("peeling-mandelico", "Frasco de peeling de ácido mandélico de Utsukusy"),
+  peelingGlicoFerulic: producto("peeling-glico-ferulic", "Frasco de peeling Glico-Ferulic de Utsukusy"),
+  peelingTranexamico: producto("peeling-tranexamico", "Frasco de peeling de ácido tranexámico al 5 % de Utsukusy"),
+  peelingPiruvico: producto("peeling-piruvico", "Frasco de peeling de ácido pirúvico de Utsukusy"),
+  peelingTriacidos: producto("peeling-triacidos", "Frasco de peeling Triácidos Derma Peel Pro de Utsukusy"),
 
   // Landing
   signature: { src: unsplash("photo-1613657260232-046540a3c84e"), alt: "Rostro con láminas de pan de oro sobre la piel" },

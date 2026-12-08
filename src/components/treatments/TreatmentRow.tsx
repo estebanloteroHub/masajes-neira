@@ -75,7 +75,13 @@ export function TreatmentRow({ treatment: t, open, onToggle, headingLevel = 3 }:
         <div className="overflow-hidden">
           <div className="flex gap-5 pb-8 md:gap-10 md:pb-10">
             <div className="arch relative aspect-[3/4] w-24 shrink-0 self-start overflow-hidden bg-sand-100 md:w-52">
-              <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 13rem, 6rem" className="object-cover" />
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 768px) 13rem, 6rem"
+                className={image.fit === "contain" ? "object-contain p-3 md:p-8" : "object-cover"}
+              />
             </div>
             <div className="min-w-0 flex-1 md:max-w-xl">
               <p className="text-ink md:text-lg">{t.summary}</p>
