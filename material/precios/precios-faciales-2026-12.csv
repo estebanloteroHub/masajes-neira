@@ -1,0 +1,55 @@
+﻿categoria,tratamiento,precio_eur,con_meso_skin_dual_eur,con_dermapen_eur,sesiones,cada_cuanto,precio_bono_eur,bono_con_dermapen_eur,bono_con_meso_skin_dual_eur,duracion_min,nota
+Ritual,Diamond Lift Pro,59,71,79,6,Cada 10–15 días,299,,,60,
+Ritual,Ritual de Oro,55,67,,4,Cada 15 días,184,,,60,Sin Dermapen
+Ritual,Reset Skin,59,71,,4,Cada 15–21 días,199,,,60,Sin Dermapen
+Ritual,Plasma Skin EGF,59,71,79,6,Cada 15–21 días,299,,,60,
+Ritual,Neck Lift,55,67,75,6,Cada 15 días,279,,,50,"Cuello, escote y papada"
+Ritual,Eye Lift,35,47,,6,Cada 7–10 días,174,,,30,También como añadido a otro ritual: +20 €
+Ritual,Radiofrecuencia Antiedad,49,,,6,Cada 7–15 días,244,,,50,Sin Dermapen ni Meso
+Ritual,Alginato Explosión de Vitaminas,39,51,,4,Cada 7–15 días,129,,,45,
+Ritual,Alginato Refrescante,39,51,,4,Cada 7–15 días,129,,,45,
+Ritual,Alginato Antiedad,39,51,,4,Cada 7–15 días,129,,,45,PENDIENTE: confirmar si se ofrece
+Ritual,Alginato Aclarante,42,54,,6,Cada 15 días,209,,,45,PENDIENTE: confirmar si se ofrece
+Cóctel,Vitaminas,42,54,62,4,Meso cada 15 días · Dermapen cada 3–4 semanas,179,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso.
+Cóctel,Meso BB Glow,45,57,65,4,Cada 7–15 días,189,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso. Dermapen solo con cabezal nano
+Cóctel,D-Skin,42,54,62,4,Meso cada 15 días · Dermapen cada 3–4 semanas,179,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso.
+Cóctel,Reafirmante,45,57,65,6,Meso cada 15 días · Dermapen cada 3–4 semanas,289,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso.
+Cóctel,Proteoglycans,45,57,65,5,Meso cada 7–15 días · Dermapen cada 3–4 semanas,239,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso.
+Cóctel,Tranex White,49,61,69,6,Meso cada 15 días · Dermapen cada 3–4 semanas,309,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso.
+Cóctel,Despigmentante,49,61,69,6,Meso cada 15 días · Dermapen cada 3–4 semanas,309,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso.
+Cóctel,C-Retinal,49,61,69,5,Cada 15–21 días,254,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso. Dermapen solo con cabezal nano
+Cóctel,Exoskin,52,64,72,5,Cada 15–21 días,269,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso. Dermapen solo con cabezal nano
+Cóctel,Diamond,59,71,79,6,Meso cada 10–15 días · Dermapen cada 3–4 semanas,359,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso. Es el cóctel del ritual Diamond Lift Pro
+Cóctel,Reset Skin,59,71,,4,Cada 15–21 días,239,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso. Va dentro del ritual Reset Skin
+Cóctel,Plasma Skin EGF,59,71,79,6,Meso cada 15–21 días · Dermapen cada 3–4 semanas,359,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso.
+Cóctel,Placent.5,55,67,75,5,Meso cada 15 días · Dermapen cada 3–4 semanas,279,,,,Precio base: se aplica con Meso Skin Dual o con Dermapen. Bono calculado con Meso.
+Peeling,Ácido láctico,55,,,4,Cada 15 días,200,220,212,,Bono = 50 € por sesión. Primera prueba de Dermapen gratis (otro día que el peeling).
+Peeling,Ácido succínico 5 %,55,,,4,Cada 15 días,200,220,212,,Bono = 50 € por sesión. Primera prueba de Dermapen gratis (otro día que el peeling).
+Peeling,Ácido mandélico,55,,,4,Cada 15 días,200,220,212,,Bono = 50 € por sesión. Primera prueba de Dermapen gratis (otro día que el peeling).
+Peeling,Glico-Ferulic,55,,,4,Cada 15 días,200,220,212,,Bono = 50 € por sesión. Primera prueba de Dermapen gratis (otro día que el peeling).
+Peeling,Ácido tranexámico,55,,,4,Cada 15 días,200,220,212,,Bono = 50 € por sesión. Primera prueba de Dermapen gratis (otro día que el peeling).
+Peeling,Ácido pirúvico 20 %,55,,,4,Cada 15–21 días,200,220,212,,Bono = 50 € por sesión. Primera prueba de Dermapen gratis (otro día que el peeling).
+Peeling,Triácidos Derma Peel Pro,55,,,4,Cada 21–30 días,200,220,212,,Bono = 50 € por sesión. Sin Dermapen durante el ciclo. No en embarazo.
+Peeling,Micro-Spicule,59,,,4,Cada 15–21 días,,,,,Va dentro del ritual Reset Skin
+Limpieza,Limpieza esencial,35,,,4,Cada 4 semanas,114,,,60,Bono de 4 sesiones
+Limpieza,Limpieza profunda depurativa,45,,,4,Cada 3–4 semanas,149,,,75,Bono de 4 sesiones
+Limpieza,Limpieza piel sensible o con cuperosis,39,,,4,Cada 4 semanas,129,,,50,Bono de 4 sesiones
+Limpieza,Limpieza premium,55,,,4,Cada 4 semanas,184,,,90,Bono de 4 sesiones
+Programa,Antimanchas,372,,,6,Cada 15 días,314,,,,Incluye: 3 peelings de ácido tranexámico + 3 Tranex White con Dermapen. precio_eur = precio suelto; precio_bono_eur = precio del programa
+Programa,Antiacné y poros,310,,,6,Cada 15 días,259,,,,Incluye: 4 peelings de ácido mandélico + 2 limpiezas profundas. precio_eur = precio suelto; precio_bono_eur = precio del programa
+Programa,Antiedad intensivo,426,,,6,Cada 15 días,359,,,,Incluye: 2 peelings de ácido pirúvico + 4 Diamond Lift Pro con Dermapen. precio_eur = precio suelto; precio_bono_eur = precio del programa
+Programa,Piel sensible y rojeces,298,,,6,Cada 15 días,249,,,,Incluye: 4 peelings de ácido succínico + 2 Alginatos Refrescantes. precio_eur = precio suelto; precio_bono_eur = precio del programa
+Programa,Luz para un evento,110,,,2,Cada 15 días,89,,,,Incluye: 1 peeling de ácido láctico + 1 Ritual de Oro. precio_eur = precio suelto; precio_bono_eur = precio del programa
+Programa,Regeneración total,268,,,4,Cada 15 días,224,,,,Incluye: 2 Reset Skin + 2 Placent.5 con Dermapen. precio_eur = precio suelto; precio_bono_eur = precio del programa
+Extra,Dermapen (Enpitsu PRO.7),+20,,,,,,,,,Microagujas; incluye luz LED
+Extra,Meso Skin Dual,+12,,,,,,,,,Mesoterapia sin agujas
+Extra,Luz LED,incluida,,,,,,,,,No se cobra aparte
+Extra,Guante lifting (microcorriente),+10,,,,,,,,,No el mismo día que Dermapen
+Extra,Ampolla DMAE 3 %,+5,,,,,,,,,
+Extra,Ampolla Lifting Cocktail,+6,,,,,,,,,
+Extra,Velo Utsukusy,+10,,,,,,,,,
+Extra,Mascarilla de alginato,+10,,,,,,,,,
+Extra,Contorno de ojos Alissi Brontë,+6,,,,,,,,,
+Extra,Eye Lift como añadido,+20,,,,,,,,,
+Extra,Radiofrecuencia facial,+15,,,,,,,,,No el mismo día que Dermapen o peeling
+Extra,Peeling suave como extra en limpieza o ritual,+15,,,,,,,,,"Láctico, succínico o mandélico"
